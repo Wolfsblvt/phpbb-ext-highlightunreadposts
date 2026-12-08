@@ -2,7 +2,8 @@ services:
     wolfsblvt.highlightunreadposts.listener:
         class: wolfsblvt\highlightunreadposts\event\listener
         arguments:
-            - @config
-            - @template
+            - '@config'
+            - '@template'
+            - '@user'
         tags:
             - { name: event.listener }

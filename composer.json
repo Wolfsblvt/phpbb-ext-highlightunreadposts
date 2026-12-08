@@ -1,37 +1,22 @@
 {
-	"name": "wolfsblvt/highlightunreadposts",
-	"type": "phpbb-extension",
-	"description": "Highlights all unread posts in a topic. Color can be chosen in ACP.",
-	"homepage": "http://pinkes-forum.de/dev/find.php?ext=highlightunreadposts",
-	"version": "1.0.2-RC1",
-	"time": "2015-04-27",
-	"keywords": ["phpbb", "extension", "highlightunreadposts", "viewtopic", "unread"],
-	"license": "GPL-2.0",
-	"authors": [
-		{
-			"name": "Wolfsblvt",
-			"homepage": "http://www.pinkes-forum.de/",
-			"email": "wolfsblvt@gmx.de",
-			"role": "Developer"
-		}
-	],
-	"require": {
-		"php": ">=5.3.3",
-		"composer/installers": "~1.0"
-	},
-	"require-dev": {
-		"phpbb/epv": "dev-master",
-		"codeclimate/php-test-reporter": "dev-master"
-	},
-	"extra": {
-		"display-name": "Highlight Unread Posts",
-		"soft-require": {
-			"phpbb/phpbb": ">=3.1.2,<3.2.*@dev"
-		},
-		"version-check": {
-			"host": "pinkes-forum.de",
-			"directory": "/dev/highlightunreadposts",
-			"filename": "version.json"
-		}
-	}
+    "name": "wolfsblvt/highlightunreadposts",
+    "type": "phpbb-extension",
+    "description": "Highlights unread posts in a topic.",
+    "version": "2.0.0-dev",
+    "license": "GPL-2.0-only",
+    "authors": [
+        {
+            "name": "Wolfsblvt",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=7.1.3"
+    },
+    "extra": {
+        "display-name": "Highlight Unread Posts",
+        "soft-require": {
+            "phpbb/phpbb": ">=3.3.0,<3.4.0@dev"
+        }
+    }
 }

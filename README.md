@@ -1,17 +1,24 @@
-#### Disclaimer
-> [!WARNING]
-> This project is preserved as historical source code only. It is no longer maintained, may not work with current phpBB versions, and receives no support or updates.
->
-> Anyone is welcome to continue development through a fork, provided the repository's license and any applicable third-party licenses are respected.
+# Highlight Unread Posts for phpBB
 
------
+Marks unread posts inside a topic with a coloured edge, so you see at a glance where you stopped reading. The colour is set in the administration panel.
 
-highlightunreadposts
-====================
+This is `wolfsblvt/highlightunreadposts`, rebuilt for phpBB 3.3. The `master` branch still holds the last release for phpBB 3.1; the rebuild lives on `feat/phpbb-3.3` until it replaces it.
 
-Highlights all unread posts in viewtopic.
+## Requirements
 
-<b>Please note:</b>
-This GitHub repository is just for sharing purposes.
-I use it to publish my development code to view, not to install. <b style="color:red;">DO NOT install this extension from here.</b> I will not give support on it and it may not work cause of incompatibilities.<br />
-Please visit http://www.pinkes-forum.de/dev/find.php to see a list of all extension and actual links.
+phpBB 3.3 and the PHP version named in `composer.json`. Tested on phpBB 3.3.19 with PHP 8.3 and the prosilver style.
+
+## Install
+
+1. Copy this repository's contents to `ext/wolfsblvt/highlightunreadposts` in your board.
+2. In the administration panel open **Customise → Manage extensions** and enable **Highlight Unread Posts**.
+
+## Status
+
+Version 2.0.0-dev. It was written fresh for phpBB 3.3 and does not need the old `wolfsblvt/core` extension. Upgrading a board that still has the 3.1 version enabled has not been tested: disable and delete the old version's data first.
+
+English and German are included.
+
+## Licence
+
+[GPL-2.0-only](license.txt), like phpBB itself.

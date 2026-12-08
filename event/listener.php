@@ -1,64 +1,71 @@
 <?php
-/**
- *
- * Highlight Unread Posts
- *
- * @copyright (c) 2015 Wolfsblvt ( www.pinkes-forum.de )
- * @license http://opensource.org/licenses/gpl-2.0.php GNU General Public License v2
- * @author Wolfsblvt
- */
 
 namespace wolfsblvt\highlightunreadposts\event;
 
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
-/**
- * Event listener
- */
 class listener implements EventSubscriberInterface
 {
-	/** @var \phpbb\config\config */
-	protected $config;
+    private $config;
+    private $template;
+    private $user;
 
-	/** @var \phpbb\template\template */
-	protected $template;
+    public function __construct(\phpbb\config\config $config, \phpbb\template\template $template, \phpbb\user $user)
+    {
+        $this->config = $config;
+        $this->template = $template;
+        $this->user = $user;
 
-	/**
-	 * Constructor of event listener
-	 *
-	 * @param \phpbb\config\config					$config			Config
-	 * @param \phpbb\template\template				$template		Template object
-	 */
-	public function __construct(\phpbb\config\config $config, \phpbb\template\template $template)
-	{
-		$this->config = $config;
-		$this->template = $template;
-	}
+        $this->user->add_lang_ext('wolfsblvt/highlightunreadposts', 'info_acp_highlightunreadposts');
+    }
 
-	/**
-	 * Assign functions defined in this class to event listeners in the core
-	 *
-	 * @return array<string,string>
-	 */
-	public static function getSubscribedEvents()
-	{
-		return array(
-			'core.adm_page_header'			=> 'assign_template_vars',
-			'core.page_header'				=> 'assign_template_vars',
-		);
-	}
+    public static function getSubscribedEvents()
+    {
+        return [
+            'core.acp_board_config_edit_add' => 'add_board_setting',
+            'core.page_header' => 'assign_template_vars',
+        ];
+    }
 
-	/**
-	 * Assigns template vars
-	 *
-	 * @return void
-	 */
-	public function assign_template_vars()
-	{
-		$color = ($this->config['wolfsblvt.highlightunreadposts.color'] != '#669933') ? $this->config['wolfsblvt.highlightunreadposts.color'] : false;
+    public function add_board_setting($event)
+    {
+        if ($event['mode'] !== 'post')
+        {
+            return;
+        }
 
-		$this->template->assign_vars(array(
-			'HUP_COLOR'			=> $color,
-		));
-	}
+        $display_vars = $event['display_vars'];
+        $setting = [
+            'lang' => 'HIGHLIGHTUNREADPOSTS_COLOR',
+            'validate' => 'color',
+            'type' => 'text:7:7',
+            'explain' => true,
+        ];
+        $vars = [];
+        $inserted = false;
+        foreach ($display_vars['vars'] as $name => $definition)
+        {
+            if (!$inserted && $definition === 'ACP_SUBMIT_CHANGES')
+            {
+                $vars['wolfsblvt.highlightunreadposts.color'] = $setting;
+                $inserted = true;
+            }
+
+            $vars[$name] = $definition;
+        }
+
+        if (!$inserted)
+        {
+            $vars['wolfsblvt.highlightunreadposts.color'] = $setting;
+        }
+
+        $display_vars['vars'] = $vars;
+
+        $event['display_vars'] = $display_vars;
+    }
+
+    public function assign_template_vars()
+    {
+        $this->template->assign_var('HIGHLIGHTUNREADPOSTS_COLOR', $this->config['wolfsblvt.highlightunreadposts.color']);
+    }
 }
