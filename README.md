@@ -33,9 +33,9 @@ Open a topic with posts you have not read yet: they now have a green edge.
 
 ## Change the colour
 
-In the administration panel open **General → Post settings** and set **Unread post highlight color** to a six-digit HTML colour such as `#669933`.
+In the administration panel open **General → Post settings** and pick **Unread post highlight color** with your browser's colour picker. The default is `#669933`.
 
-The field does not check what you type. Anything else is saved as it is and can break the highlight.
+Only a six-digit HTML colour is saved; anything else is refused with an error. If the stored value is not such a colour (for example after a direct database edit), the extension ignores it and shows the default green.
 
 ## More
 

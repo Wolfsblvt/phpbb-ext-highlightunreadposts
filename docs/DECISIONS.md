@@ -35,3 +35,11 @@ The extension is licensed under GPL-2.0-only.
 The GitHub repository is `phpbb-ext-highlightunreadposts`, following the `phpbb-ext-<name>` pattern. The extension itself stays `wolfsblvt/highlightunreadposts`, so the install folder does not carry the prefix.
 
 **Why.** It is the naming pattern for Wolfsblvt's phpBB extension repositories.
+
+## The colour is checked on save and again on output
+
+**Date:** 2026-12-09 · **Status:** Current
+
+The setting accepts only a six-digit HTML colour such as `#669933`, offered through the browser's colour picker. The listener refuses anything else on save, and checks the stored value again before passing it to the template; an invalid stored value is ignored and the stylesheet's default colour applies.
+
+**Why.** The value is printed into a `<style>` block. phpBB 3.3 has no built-in colour validator, and a value can reach the database without passing the form, so the save check alone does not make the output safe.

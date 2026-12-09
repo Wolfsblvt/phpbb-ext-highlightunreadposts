@@ -1,7 +1,9 @@
 <!-- INCLUDECSS @wolfsblvt_highlightunreadposts/highlightunreadposts.css -->
+{% if HIGHLIGHTUNREADPOSTS_COLOR %}
 <style>
     .post.unreadpost,
     #unread + .post.unreadpost {
         border-color: {{ HIGHLIGHTUNREADPOSTS_COLOR }};
     }
 </style>
+{% endif %}
